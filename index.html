@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cledor Sow — Technicien IT & Réseau</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --bg:       #080D1A;
+    --bg2:      #0D1628;
+    --bg3:      #111e35;
+    --neon:     #00E5CC;
+    --neon2:    #7B2FFF;
+    --neon3:    #FF2F7B;
+    --white:    #E8EDF5;
+    --muted:    #5A6880;
+    --border:   #1A2744;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 60px;
+    background: rgba(8,13,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 1.1rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+  }
+  .logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--neon); }
+
+  /* ─── HERO ─── */
+  #accueil {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Grille en fond */
+  #accueil::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,204,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,204,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* Glow orbe */
+  .orbe {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    pointer-events: none;
+  }
+  .orbe-1 { width: 400px; height: 400px; background: rgba(0,229,204,0.12); top: 10%; right: 5%; }
+  .orbe-2 { width: 300px; height: 300px; background: rgba(123,47,255,0.10); bottom: 15%; left: -5%; }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--neon);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 32px; height: 1px;
+    background: var(--neon);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+    max-width: 800px;
+  }
+  h1 .neon { color: var(--neon); }
+  h1 .dim { color: var(--muted); }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 1.05rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  .hero-btns {
+    margin-top: 48px;
+    display: flex; gap: 16px; flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--neon);
+    color: var(--bg);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border: none; cursor: pointer;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.85; transform: translateY(-2px); }
+
+  .btn-ghost {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--neon);
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    border: 1px solid var(--neon);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(0,229,204,0.1); }
+
+  .hero-stats {
+    margin-top: 80px;
+    display: flex; gap: 48px;
+    border-top: 1px solid var(--border);
+    padding-top: 40px;
+  }
+  .stat-item { display: flex; flex-direction: column; gap: 4px; }
+  .stat-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--neon);
+  }
+  .stat-label { font-size: 0.78rem; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ─── SECTIONS COMMUNES ─── */
+  section { padding: 100px 60px; }
+
+  .sec-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--neon2);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sec-tag::before { content: '//'; color: var(--neon); margin-right: 4px; }
+
+  h2 {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    font-weight: 700;
+    margin-bottom: 60px;
+    letter-spacing: -0.5px;
+  }
+  h2 span { color: var(--neon); }
+
+  /* ─── À PROPOS ─── */
+  #apropos { background: var(--bg2); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-text p {
+    color: var(--muted);
+    line-height: 1.85;
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+  .about-text p strong { color: var(--white); }
+
+  .about-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--neon);
+    padding: 28px 32px;
+    margin-bottom: 16px;
+  }
+  .about-card-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .about-card-val { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+  .about-card-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+  /* Badge trophée */
+  .trophy-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: linear-gradient(135deg, rgba(123,47,255,0.2), rgba(0,229,204,0.1));
+    border: 1px solid var(--neon2);
+    padding: 10px 18px;
+    font-size: 0.82rem;
+    color: var(--neon);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 24px;
+  }
+  .trophy-badge::before { content: '🏆'; font-size: 1rem; }
+
+  /* ─── COMPÉTENCES ─── */
+  #competences { background: var(--bg); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .skill-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    padding: 32px 28px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--neon); transform: translateY(-4px); }
+  .skill-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--neon), var(--neon2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .skill-card:hover::after { opacity: 1; }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 16px;
+  }
+  .skill-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 0.88rem;
+    color: var(--muted);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-list li:last-child { border-bottom: none; }
+  .skill-list li::before { content: '›'; color: var(--neon); font-weight: 700; }
+
+  /* ─── PROJETS ─── */
+  #projets { background: var(--bg2); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
+  }
+
+  .project-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--neon2); }
+  .project-card.featured { border-color: var(--neon); grid-column: span 2; }
+
+  .project-badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 20px;
+  }
+  .badge-neon { background: rgba(0,229,204,0.1); color: var(--neon); border: 1px solid var(--neon); }
+  .badge-purple { background: rgba(123,47,255,0.1); color: #a578ff; border: 1px solid var(--neon2); }
+  .badge-pink { background: rgba(255,47,123,0.1); color: #ff78aa; border: 1px solid var(--neon3); }
+
+  .project-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 24px;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+  }
+
+  .award-banner {
+    display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, rgba(0,229,204,0.08), rgba(123,47,255,0.08));
+    border: 1px solid rgba(0,229,204,0.3);
+    padding: 12px 20px;
+    margin-top: 20px;
+    font-size: 0.82rem;
+    color: var(--neon);
+    font-weight: 600;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--bg); }
+
+  .contact-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .contact-intro {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    background: var(--bg2);
+    margin-bottom: 12px;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .contact-item:hover { border-color: var(--neon); }
+  .contact-icon {
+    font-size: 1.2rem;
+    width: 40px; text-align: center;
+  }
+  .contact-label {
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'Space Mono', monospace;
+  }
+  .contact-val { font-size: 0.92rem; color: var(--white); margin-top: 3px; }
+
+  /* Formulaire */
+  .form-group { margin-bottom: 20px; }
+  .form-group label {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--neon);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.9rem;
+    padding: 14px 18px;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--neon); }
+  .form-group textarea { min-height: 120px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    padding: 32px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-left {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+  .footer-left span { color: var(--neon); }
+  .footer-right { display: flex; gap: 24px; }
+  .footer-link {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+  }
+  .footer-link:hover { color: var(--neon); }
+
+  /* ─── ANIMATIONS ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Curseur néon */
+  .cursor-neon {
+    display: inline-block;
+    width: 3px; height: 1em;
+    background: var(--neon);
+    margin-left: 4px;
+    animation: blink 1s step-end infinite;
+    vertical-align: text-bottom;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, #accueil { padding: 80px 24px; }
+    .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .project-card.featured { grid-column: span 1; }
+    .hero-stats { flex-wrap: wrap; gap: 32px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">C<span>LEDOR</span>.DEV</div>
+  <ul class="nav-links">
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="accueil">
+  <div class="orbe orbe-1"></div>
+  <div class="orbe orbe-2"></div>
+
+  <div class="hero-tag">Disponible — Dakar, Sénégal</div>
+
+  <h1>
+    Mohamed Malick<br>
+    <span class="neon">Cledor Sow</span><span class="cursor-neon"></span><br>
+    <span class="dim">Technicien IT</span>
+  </h1>
+
+  <p class="hero-sub">
+    Spécialisé en Administration Réseau & Support IT. 3 ans d'expérience en entreprise, en stage et en freelance. Passionné par la sécurité des systèmes et l'infrastructure réseau.
+  </p>
+
+  <div class="hero-btns">
+    <a href="#projets" class="btn-primary">Voir mes projets</a>
+    <a href="#contact" class="btn-ghost">Me contacter</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">3+</span>
+      <span class="stat-label">Ans d'expérience</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Entreprises</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">🏆</span>
+      <span class="stat-label">Meilleur projet promo</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">IoT</span>
+      <span class="stat-label">Spécialité projet</span>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="sec-tag">À propos</div>
+  <h2>Qui suis-<span>je</span> ?</h2>
+
+  <div class="about-grid">
+    <div class="about-text fade-in">
+      <p>
+        Passionné par les technologies et l'univers informatique depuis toujours, je me suis naturellement orienté vers l'<strong>administration réseau</strong>. J'aime comprendre comment les systèmes fonctionnent, les surveiller et les sécuriser.
+      </p>
+      <p>
+        Actuellement stagiaire IT chez <strong>Akilee S.A</strong> à Dakar, je gère l'administration réseau et le support technique au quotidien. En parallèle, j'exerce en <strong>freelance</strong> pour des clients particuliers — ce qui m'a appris l'autonomie et l'adaptation.
+      </p>
+      <p>
+        Titulaire d'un <strong>Bachelor en Informatique de Gestion — Systèmes & Réseaux</strong> obtenu à l'<strong>Institut Africain de Management (IAM)</strong>, curieux, rigoureux et réactif, je sais m'intégrer rapidement et répondre efficacement aux exigences du terrain.
+      </p>
+      <div class="trophy-badge">Meilleur Projet de Promotion 2025 — IAM Dakar</div>
+    </div>
+
+    <div class="fade-in">
+      <div class="about-card">
+        <div class="about-card-label">Formation</div>
+        <div class="about-card-val">Bachelor — Informatique de Gestion</div>
+        <div class="about-card-sub">IAM — Systèmes & Réseaux · Oct. 2024 – 2026</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Expérience actuelle</div>
+        <div class="about-card-val">Stagiaire IT — Akilee S.A</div>
+        <div class="about-card-sub">Administration réseau · Support IT · Déc. 2025 – En cours</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Freelance</div>
+        <div class="about-card-val">Technicien Informatique indépendant</div>
+        <div class="about-card-sub">Smart Board · Dépannage · Clients particuliers · 2024 – En cours</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Localisation</div>
+        <div class="about-card-val">Dakar, Sénégal</div>
+        <div class="about-card-sub">Disponible présentiel & télétravail</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="sec-tag">Compétences</div>
+  <h2>Ce que je <span>maîtrise</span></h2>
+
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-title">Administration Réseau</div>
+      <ul class="skill-list">
+        <li>TCP/IP, DHCP, DNS</li>
+        <li>VLAN, routage, switching</li>
+        <li>Routeurs & switches</li>
+        <li>LAN / WAN</li>
+        <li>Sécurité réseau & pare-feu</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🖥️</div>
+      <div class="skill-title">Systèmes & OS</div>
+      <ul class="skill-list">
+        <li>Windows 7 / 10 / 11</li>
+        <li>Linux — Ubuntu</li>
+        <li>MacOS</li>
+        <li>Gestion de parc informatique</li>
+        <li>Virtualisation (bases)</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔧</div>
+      <div class="skill-title">Maintenance & Support</div>
+      <ul class="skill-list">
+        <li>Dépannage matériel & logiciel</li>
+        <li>Installation & configuration</li>
+        <li>Assistance utilisateurs</li>
+        <li>Gestion d'inventaire</li>
+        <li>Smart Board — pilotes & drivers</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">📡</div>
+      <div class="skill-title">IoT & Surveillance</div>
+      <ul class="skill-list">
+        <li>Capteurs de température</li>
+        <li>Protocoles IoT / MQTT</li>
+        <li>Monitoring temps réel</li>
+        <li>Tableaux de bord de supervision</li>
+        <li>Alertes automatiques</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔒</div>
+      <div class="skill-title">Sécurité</div>
+      <ul class="skill-list">
+        <li>Sécurité des infrastructures réseau</li>
+        <li>Analyse de vulnérabilités (bases)</li>
+        <li>Contrôle d'accès</li>
+        <li>Surveillance de trafic</li>
+        <li>Veille technologique</li>
+      </ul>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">💬</div>
+      <div class="skill-title">Langues</div>
+      <ul class="skill-list">
+        <li>Wolof — Langue maternelle</li>
+        <li>Français — Courant</li>
+        <li>Anglais — Niveau B1</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="sec-tag">Projets</div>
+  <h2>Mes <span>réalisations</span></h2>
+
+  <div class="projects-grid">
+
+    <!-- Projet vedette IoT -->
+    <div class="project-card featured fade-in">
+      <span class="project-badge badge-neon">Projet Académique — Meilleur Promo</span>
+      <div class="project-title">Surveillance de Chaîne du Froid des Vaccins par IoT</div>
+      <div class="project-desc">
+        Conception et implémentation d'un système complet de monitoring IoT pour la surveillance en temps réel de la température dans la chaîne du froid des vaccins. Le système intègre des capteurs de température, un protocole de communication MQTT, un tableau de bord de supervision et un système d'alertes automatiques en cas de dépassement de seuil — garantissant ainsi l'intégrité des vaccins stockés.
+      </div>
+      <div class="project-tags">
+        <span class="tag">IoT</span>
+        <span class="tag">MQTT</span>
+        <span class="tag">Capteurs température</span>
+        <span class="tag">Monitoring temps réel</span>
+        <span class="tag">Tableau de bord</span>
+        <span class="tag">Alertes automatiques</span>
+      </div>
+      <div class="award-banner">🏆 Primé Meilleur Projet de Promotion 2025 — Institut Africain de Management (IAM), Dakar</div>
+    </div>
+
+    <!-- Portfolio Web -->
+    <div class="project-card fade-in">
+      <span class="project-badge badge-purple">Projet Universitaire</span>
+      <div class="project-title">Portfolio Web Personnel</div>
+      <div class="project-desc">
+        Conception, développement et mise en ligne d'un site portfolio réalisé en équipe dans le cadre des cours à l'IAM. Gestion de la partie technique : hébergement, configuration serveur et mise en ligne du site.
+      </div>
+      <div class="project-tags">
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">Hébergement</span>
+        <span class="tag">Config serveur</span>
+        <span class="tag">Travail d'équipe</span>
+      </div>
+    </div>
+
+    <!-- Freelance -->
+    <div class="project-card fade-in">
+      <span class="project-badge badge-pink">Freelance</span>
+      <div class="project-title">Installation & Maintenance Smart Board</div>
+      <div class="project-desc">
+        Installation et configuration de tableaux interactifs Smart Board pour des clients particuliers à Dakar. Configuration des pilotes, des drivers et résolution des pannes techniques — gestion complète de A à Z.
+      </div>
+      <div class="project-tags">
+        <span class="tag">Smart Board</span>
+        <span class="tag">Pilotes & Drivers</span>
+        <span class="tag">Dépannage</span>
+        <span class="tag">Freelance</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-tag">Contact</div>
+  <h2>Travaillons <span>ensemble</span></h2>
+
+  <div class="contact-wrapper">
+    <div class="fade-in">
+      <p class="contact-intro">
+        Tu as un projet, une opportunité ou simplement envie d'échanger ? N'hésite pas à me contacter — je réponds rapidement.
+      </p>
+
+      <a class="contact-item" href="mailto:sowcledor400@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-val">sowcledor400@gmail.com</div>
+        </div>
+      </a>
+
+      <a class="contact-item" href="tel:+221780130990">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-label">Téléphone</div>
+          <div class="contact-val">78 013 09 90</div>
+        </div>
+      </a>
+
+      <a class="contact-item" href="https://www.linkedin.com/in/cledorsow-7350a7364" target="_blank">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-val">linkedin.com/in/cledorsow</div>
+        </div>
+      </a>
+
+      <a class="contact-item" href="#">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Localisation</div>
+          <div class="contact-val">Dakar, Sénégal — Présentiel & Télétravail</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Formulaire -->
+    <form class="fade-in" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label>Votre nom</label>
+        <input type="text" placeholder="Ex : Fatou Diallo" required>
+      </div>
+      <div class="form-group">
+        <label>Votre email</label>
+        <input type="email" placeholder="votre@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Décrivez votre projet ou votre demande..." required></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;text-align:center;">Envoyer le message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    © 2026 <span>Mohamed Malick Cledor Sow</span> — Dakar, Sénégal
+  </div>
+  <div class="footer-right">
+    <a href="#accueil" class="footer-link">Accueil</a>
+    <a href="#apropos" class="footer-link">À propos</a>
+    <a href="#projets" class="footer-link">Projets</a>
+    <a href="#contact" class="footer-link">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Animations au scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Formulaire
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    btn.textContent = '✓ Message envoyé !';
+    btn.style.background = '#00E5CC';
+    btn.style.opacity = '0.7';
+    setTimeout(() => {
+      btn.textContent = 'Envoyer le message';
+      btn.style.opacity = '1';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Typing effect sur le hero tag
+  const tag = document.querySelector('.hero-tag');
+  const originalText = tag.textContent;
+  tag.textContent = '';
+  let i = 0;
+  setTimeout(() => {
+    const timer = setInterval(() => {
+      tag.textContent += originalText[i];
+      i++;
+      if (i >= originalText.length) clearInterval(timer);
+    }, 50);
+  }, 500);
+</script>
+</body>
+</html>
